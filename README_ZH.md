@@ -10,6 +10,8 @@
 
 > **一句话说明**：大幅降低游戏过程中因《群星》原版引擎底层 Bug 导致的游戏进程莫名崩溃与静默闪退——**纯原版同样会触发**（无论是否开启 TMT / SPA 等多线程加速插件），哪怕玩家在家里种田看海，全银河任意两家 AI 交火或后台 AI 线程与界面刷新撞车都可能触发原版闪退。不改任何游戏文件，不影响铁人成就与联机校验和。
 
+> **Steam 创意工坊**：[3855588338](https://steamcommunity.com/sharedfiles/filedetails/?id=3855588338)
+
 ![cover](assets/cover.jpg)
 
 专用于 **Stellaris Corona Borealis v4.6.2 (`9281`)**（Windows x64，`TimeDateStamp=0x6B12A621`, `SizeOfImage=0x03A68000`）的原生 C++ 代理 DLL（`wininet.dll`）：  

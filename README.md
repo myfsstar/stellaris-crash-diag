@@ -10,6 +10,8 @@
 
 > **TL;DR**: Significantly reduces unexpected crashes and silent CTDs caused by vanilla Stellaris v4.6.2 (9281) engine bugs — affecting **pure vanilla** players as well as TMT/SPA users, even while peacefully idling when AI empires fight elsewhere in the galaxy or background AI threads collide with UI queries. Zero game-file modifications; preserves achievements and checksum.
 
+> **Steam Workshop**: [3855588338](https://steamcommunity.com/sharedfiles/filedetails/?id=3855588338)
+
 ![cover](assets/cover.jpg)
 
 A native C++ `wininet.dll` proxy plugin for **Stellaris Corona Borealis v4.6.2 (`9281`)** (Windows x64, `TimeDateStamp=0x6B12A621`, `SizeOfImage=0x03A68000`):  
