@@ -1,0 +1,17 @@
+# Build & distribution outputs
+build/
+dist/
+
+# Compiler / linker artifacts
+*.obj
+*.exp
+*.lib
+*.pdb
+
+# Logs & backups
+*.log
+*.bak
+
+# Visual Studio / IDE files
+.vs/
+*.user

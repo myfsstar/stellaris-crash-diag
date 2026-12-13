@@ -1,0 +1,90 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ "**" ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-win64:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC x64 Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build wininet.dll & test_proxy.exe
+        shell: cmd
+        run: cmd /c build.bat
+
+      - name: Run proxy self-test
+        shell: cmd
+        run: build\test_proxy.exe
+
+      - name: Package release archive & SHA256SUMS
+        id: pkg
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $version = $env:GITHUB_REF_NAME
+          } else {
+            $shortSha = $env:GITHUB_SHA.Substring(0, 7)
+            $version = "dev-$shortSha"
+          }
+
+          $stage = Join-Path $env:RUNNER_TEMP "release-stage"
+          $outDir = "dist/release"
+          New-Item -ItemType Directory -Force -Path $stage, $outDir | Out-Null
+
+          Copy-Item "build/wininet.dll"               $stage
+          Copy-Item "crash_diag.ini"                  $stage
+          Copy-Item "scripts/install.bat"             $stage
+          Copy-Item "scripts/uninstall.bat"           $stage
+          Copy-Item "scripts/安装说明_INSTALL.txt"     $stage
+          Copy-Item "LICENSE"                         $stage
+          Copy-Item "THIRD_PARTY_LICENSES.md"         $stage
+
+          $zipName = "Stellaris-Crash-Fix-Blackbox-$version-win64.zip"
+          $zipPath = Join-Path $outDir $zipName
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zipPath -CompressionLevel Optimal
+
+          $zipHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLower()
+          $dllHash = (Get-FileHash -Path "build/wininet.dll" -Algorithm SHA256).Hash.ToLower()
+          $sumsPath = Join-Path $outDir "SHA256SUMS.txt"
+          @(
+            "$zipHash  $zipName"
+            "$dllHash  wininet.dll"
+          ) | Set-Content -Path $sumsPath -Encoding utf8NoBOM
+
+          Write-Output "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Output "zip_path=$zipPath" >> $env:GITHUB_OUTPUT
+          Write-Output "sums_path=$sumsPath" >> $env:GITHUB_OUTPUT
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stellaris-Crash-Fix-Blackbox-${{ steps.pkg.outputs.version }}-win64
+          path: |
+            ${{ steps.pkg.outputs.zip_path }}
+            ${{ steps.pkg.outputs.sums_path }}
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ${{ steps.pkg.outputs.zip_path }}
+            ${{ steps.pkg.outputs.sums_path }}

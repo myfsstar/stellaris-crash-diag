@@ -1,0 +1,56 @@
+========================================================================
+Stellaris v4.6.2 (9281) 引擎闪退修复与崩溃黑匣子 v1.2.0
+Stellaris Crash Fix & Blackbox v1.2.0
+========================================================================
+开源仓库 / GitHub: https://github.com/myfsstar/stellaris-crash-diag
+
+【重要提示 / IMPORTANT】
+本工具是原生 C++ 引擎代理补丁（wininet.dll），不是普通剧本 Mod！
+仅在启动器中勾选订阅不会生效，必须将 wininet.dll 与 crash_diag.ini 放入
+Stellaris 游戏根目录（与 stellaris.exe 同级）。
+不修改任何游戏原版文件，不影响成就校验和（Checksum），可随时零残留卸载。
+
+------------------------------------------------------------------------
+一、中文安装步骤（推荐使用一键脚本）
+------------------------------------------------------------------------
+1. 确保《群星 (Stellaris)》已完全退出。
+2. 如果你从 Steam 创意工坊下载，请先解压本目录下的：
+   Stellaris-Crash-Fix-Blackbox-v1.2.0-win64.zip
+3. 双击运行 install.bat：
+   - 脚本会自动通过 Steam 注册表与库配置定位 Stellaris 安装目录；
+   - 若已存在旧版 crash_diag.ini，默认保留你的配置仅更新 wininet.dll。
+4. 【手动安装备选】：
+   将 wininet.dll 与 crash_diag.ini 直接复制到 Stellaris 根目录
+   （例如 ...\SteamLibrary\steamapps\common\Stellaris\，与 stellaris.exe 同级）。
+
+【如何验证安装成功】
+启动游戏进入主菜单后，打开游戏根目录新生成的 crash_diag.log，
+确认日志中包含以下两行即表示两个原版引擎闪退热修复均已生效：
+  [RACEFIX] ACTIVE
+  [LIFESTEALFIX] ACTIVE
+
+【如何卸载】
+退出游戏后双击运行 uninstall.bat，或手动删除游戏根目录下的：
+  wininet.dll / crash_diag.ini / crash_diag.log
+
+------------------------------------------------------------------------
+二、English Installation Guide
+------------------------------------------------------------------------
+This is a native C++ proxy DLL patch (wininet.dll), NOT a standard script mod.
+Simply enabling it in the Paradox Launcher will NOT activate it.
+It does not modify any game files or alter checksum/achievements.
+
+1. Make sure Stellaris is completely closed.
+2. If downloaded from Steam Workshop, extract:
+   Stellaris-Crash-Fix-Blackbox-v1.2.0-win64.zip
+3. Double-click install.bat to auto-detect your Stellaris folder and copy
+   wininet.dll + crash_diag.ini next to stellaris.exe.
+   (Manual install: copy wininet.dll and crash_diag.ini next to stellaris.exe.)
+4. Launch Stellaris to the main menu, then open <Stellaris>\crash_diag.log
+   and verify both lines appear:
+     [RACEFIX] ACTIVE
+     [LIFESTEALFIX] ACTIVE
+
+To uninstall: close Stellaris and run uninstall.bat (or delete wininet.dll,
+crash_diag.ini, and crash_diag.log from the Stellaris game directory).
+========================================================================
